@@ -3,324 +3,309 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mithila Das Esha - Portfolio</title>
+    <title>Mithila Das Esha | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         body {
-            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
-            color: #333;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
         }
-
-        /* Header Section */
-        header {
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-            color: white;
-            padding: 1rem;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            z-index: 1000;
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 10rem 2rem 6rem;
-            text-align: center;
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-            color: white;
-            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            animation: slideIn 1.5s ease-in-out;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            animation: slideIn 2s ease-in-out;
-        }
-
-        @keyframes slideIn {
-            from { transform: translateY(-50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* About Section */
-        .about {
-            padding: 6rem 2rem;
-            display: flex;
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            align-items: center;
-        }
-
-        .profile-img {
-            width: 300px;
-            border-radius: 50%;
-            border: 5px solid #6a11cb;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .bio {
-            flex: 1;
-            line-height: 1.6;
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .bio h2 {
-            color: #6a11cb;
-            margin-bottom: 1rem;
-        }
-
-        /* Skills Section */
-        .skills {
-            padding: 6rem 2rem;
-            background: linear-gradient(135deg, #2575fc, #6a11cb);
-            color: white;
-            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
-        }
-
-        .skills h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-            font-size: 2.5rem;
-        }
-
-        .skills-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .skill-card {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1.5rem;
-            border-radius: 10px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-10px);
-        }
-
-        /* Projects Section */
-        .projects {
-            padding: 6rem 2rem;
-            background: white;
-        }
-
-        .projects h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-            font-size: 2.5rem;
-            color: #6a11cb;
-        }
-
-        .projects-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .project-card h3 {
-            color: #2575fc;
-            margin-bottom: 1rem;
-        }
-
-        /* Resume Section */
-        .resume {
-            text-align: center;
-            padding: 6rem 2rem;
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-            color: white;
-            clip-path: polygon(0 0, 100% 15%, 100% 100%, 0 100%);
-        }
-
-        .resume h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .resume-btn {
-            display: inline-block;
-            padding: 1rem 2rem;
-            background: white;
-            color: #6a11cb;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-top: 1rem;
-            font-weight: bold;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .resume-btn:hover {
-            background: #6a11cb;
-            color: white;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 6rem 2rem;
-            text-align: center;
-            background: white;
-        }
-
-        .contact h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: #6a11cb;
-        }
-
-        .contact p {
-            margin-bottom: 0.5rem;
-        }
-
-        .contact a {
-            color: #2575fc;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact a:hover {
-            color: #6a11cb;
-        }
-
-        /* Footer */
-        footer {
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-            color: white;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        footer p {
-            margin: 0;
+        .gradient-text {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
     </style>
 </head>
-<body>
-    <header>
-        <nav>
-            <div class="logo">MDE</div>
-            <div>Portfolio</div>
-        </nav>
-    </header>
+<body class="bg-gray-50 text-gray-900">
 
-    <section class="hero">
-        <h1>Mithila Das Esha</h1>
-        <p>Software Developer | Machine Learning Enthusiast | Data Visualization Expert</p>
-    </section>
-
-    <section class="about">
-        <img src="pro_img.jpg" alt="Profile" class="profile-img">
-        <div class="bio">
-            <h2>About Me</h2>
-            <p>Detail-oriented software developer with experience in frontend development, machine learning, and data visualization. Adept at creating intuitive user interfaces and building machine learning models to drive intelligent solutions. Skilled in Python, SQL, and modern web frameworks, with a proven track record of delivering robust, user-friendly applications and systems.</p>
-        </div>
-    </section>
-
-    <section class="skills">
-        <h2>Technical Skills</h2>
-        <div class="skills-container">
-            <div class="skill-card">Frontend Development</div>
-            <div class="skill-card">Machine Learning & Deep Learning</div>
-            <div class="skill-card">Data Visualization</div>
-            <div class="skill-card">SQL Querying</div>
-            <div class="skill-card">Python</div>
-            <div class="skill-card">Data Management</div>
-        </div>
-    </section>
-
-    <section class="projects">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Flipkart Review Sentiment Analysis</h3>
-                <p>Tools and Tech used: Python libraries, NLTK, Seaborn, Matplotlib</p>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/85 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-tight gradient-text">MITHILA.</a>
+            <div class="hidden md:flex space-x-7 font-medium text-xs uppercase tracking-widest text-gray-700">
+                <a href="#about" class="hover:text-blue-600 transition">About</a>
+                <a href="#experience" class="hover:text-blue-600 transition">Experience</a>
+                <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
+                <a href="#skills" class="hover:text-blue-600 transition">Skills</a>
+                <a href="#education" class="hover:text-blue-600 transition">Education</a>
+                <a href="#achievements" class="hover:text-blue-600 transition">Achievements</a>
+                <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
             </div>
-            <div class="project-card">
-                <h3>Semantic Segmentation of Images</h3>
-                <p>Tools and Tech used: Python, TensorFlow, OpenCV, U-Net</p>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <p class="text-blue-600 font-semibold mb-2 text-sm uppercase tracking-widest">Machine Learning & Data Science</p>
+                <h1 class="text-4xl md:text-6xl font-bold mb-5 leading-tight">Mithila Das Esha</h1>
+                <p class="text-gray-600 text-base md:text-lg mb-8 leading-relaxed">
+                    Computer Science graduate passionate about machine learning and data-driven solutions. Hands-on experience with Python, deep learning models, and applied machine learning projects.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="bg-gray-900 text-white px-7 py-3 rounded-full text-sm font-medium hover:bg-gray-800 transition">Get in Touch</a>
+                    <a href="#projects" class="border border-gray-300 bg-white text-gray-800 px-7 py-3 rounded-full text-sm font-medium hover:bg-gray-100 transition">View Projects</a>
+                </div>
             </div>
-            <div class="project-card">
-                <h3>IoT Based Mask and Temperature Scan Entry System</h3>
-                <p>Research project published in a journal</p>
+            <div class="flex justify-center">
+                <div class="w-64 h-64 md:w-80 md:h-80 bg-gray-200 rounded-2xl rotate-2 overflow-hidden shadow-xl border-4 border-white">
+                    <!-- Replace src with your actual photo URL or local path -->
+                    <img src="https://via.placeholder.com/400" alt="Mithila Das Esha" class="w-full h-full object-cover">
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="resume">
-        <h2>Download My Resume</h2>
-        <a href="MDE resume new.pdf" class="resume-btn" download>Download PDF</a>
+    <!-- Profile Summary / About -->
+    <section id="about" class="py-16 bg-white border-y border-gray-100">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6">Profile Summary</h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                A quick learner who enjoys solving problems and building intelligent systems. Experienced across data analytics, machine learning pipelines, and web front-end development.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-600">
+                <span class="px-4 py-1.5 bg-gray-100 rounded-full"><strong>Citizenship:</strong> Bangladeshi</span>
+                <span class="px-4 py-1.5 bg-gray-100 rounded-full"><strong>Languages:</strong> English, Bengali, Hindi</span>
+            </div>
+        </div>
     </section>
 
-    <section class="contact">
-        <h2>Contact Me</h2>
-        <p>Email: mithiladasesha@gmail.com</p>
-        <p>Phone: +91 8918383733</p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/mithila-das-esha-273429231/">linkedin.com/in/mithila-das-esha</a></p>
-        <p>GitHub: <a href="https://github.com/mithiladas">github.com/mithiladas</a></p>
+    <!-- Experience -->
+    <section id="experience" class="py-20 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">Experience</h2>
+            <div class="space-y-10">
+
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Data Science Intern</h3>
+                            <p class="text-blue-600 font-medium">Enterprise Architecture, IT Division — City Bank PLC</p>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-500 mt-1 md:mt-0">Jan 2026 - Apr 2026</span>
+                    </div>
+                    <ul class="text-gray-600 list-disc ml-5 space-y-2 text-sm md:text-base">
+                        <li>Working with the Data Science team to analyze enterprise data and support data-driven decision making.</li>
+                        <li>Assisting in developing and optimizing machine learning and data analytics solutions.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Programmer Intern</h3>
+                            <p class="text-blue-600 font-medium">Nevronus Systems</p>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-500 mt-1 md:mt-0">Jan 2025 - Oct 2025</span>
+                    </div>
+                    <ul class="text-gray-600 list-disc ml-5 space-y-2 text-sm md:text-base">
+                        <li>Contributing to AI-driven solutions for client projects.</li>
+                        <li>Developing and optimizing ML models for real-time decision-making.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Web Developer Intern</h3>
+                            <p class="text-blue-600 font-medium">Shivputra IT Solutions LLP</p>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-500 mt-1 md:mt-0">Aug 2024 - Jan 2025</span>
+                    </div>
+                    <ul class="text-gray-600 list-disc ml-5 space-y-2 text-sm md:text-base">
+                        <li>Developed responsive, user-friendly front-end interfaces.</li>
+                        <li>Improved website performance through optimization techniques.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
     </section>
 
-    <footer>
-        <p>© 2023 Mithila Das Esha. All rights reserved.</p>
+    <!-- Projects -->
+    <section id="projects" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">Projects</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <div class="bg-gray-800/90 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition">
+                    <h3 class="text-xl md:text-2xl font-bold mb-3 text-blue-400">Research Paper Assistant - RAG</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed text-sm md:text-base">
+                        Developed a Retrieval-Augmented Generation (RAG) based assistant for retrieving relevant information from research papers and generating context-aware responses.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">Python</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">LangChain</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">NLP</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">Embeddings</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">Vector Database</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">LLM</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800/90 p-8 rounded-2xl border border-gray-700 hover:border-purple-500 transition">
+                    <h3 class="text-xl md:text-2xl font-bold mb-3 text-purple-400">Adaptive Sensitivity Activation Function (ASAF)</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed text-sm md:text-base">
+                        Developed and evaluated a novel activation function for enhanced feature extraction in deep learning-based medical image classification.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">Python</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">PyTorch</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">CNN</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">ResNet50</span>
+                        <span class="px-3 py-1 bg-gray-900 text-gray-200 rounded-full text-xs">Deep Learning</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">Technical Skills</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <h3 class="font-bold text-lg mb-3 text-blue-600"><i class="fa-solid fa-code mr-2"></i>Programming Languages</h3>
+                    <p class="text-gray-700 text-sm">Python, SQL, JavaScript (Basic)</p>
+                </div>
+
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <h3 class="font-bold text-lg mb-3 text-purple-600"><i class="fa-solid fa-layer-group mr-2"></i>Frameworks & Tools</h3>
+                    <p class="text-gray-700 text-sm">TensorFlow, OpenCV, U-Net, NLTK, Bootstrap</p>
+                </div>
+
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <h3 class="font-bold text-lg mb-3 text-indigo-600"><i class="fa-solid fa-brain mr-2"></i>Data Science & ML</h3>
+                    <p class="text-gray-700 text-sm">CNN, Data Visualization (Matplotlib, Seaborn)</p>
+                </div>
+
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <h3 class="font-bold text-lg mb-3 text-emerald-600"><i class="fa-solid fa-database mr-2"></i>Database & Data Mgmt</h3>
+                    <p class="text-gray-700 text-sm">SQL Querying, Data Cleaning</p>
+                </div>
+
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 md:col-span-2 lg:col-span-2">
+                    <h3 class="font-bold text-lg mb-3 text-amber-600"><i class="fa-solid fa-briefcase mr-2"></i>Productivity Tools</h3>
+                    <p class="text-gray-700 text-sm">Microsoft Excel, MS Word, MS PowerPoint</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-20 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">Education</h2>
+            <div class="space-y-6">
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row md:justify-between md:items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Masters in IT</h3>
+                        <p class="text-gray-600 text-sm">Institute of Information Technology, Jahangirnagar University (2025-2026)</p>
+                    </div>
+                    <span class="mt-2 md:mt-0 inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold">3.94 CGPA (3rd Semester running)</span>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row md:justify-between md:items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Bachelor of Engineering (B.E.) in Computer Science and Engineering</h3>
+                        <p class="text-gray-600 text-sm">Chandigarh University, India (2021-2025)</p>
+                    </div>
+                    <span class="mt-2 md:mt-0 inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold">7.73 CGPA</span>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row md:justify-between md:items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Intermediate</h3>
+                        <p class="text-gray-600 text-sm">Nilphamari Govt. College, Bangladesh (2019-2020)</p>
+                    </div>
+                    <span class="mt-2 md:mt-0 inline-block px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-semibold">5.00 GPA</span>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row md:justify-between md:items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Matriculation</h3>
+                        <p class="text-gray-600 text-sm">Nilphamari Govt. Girls High School, Bangladesh (2017-2018)</p>
+                    </div>
+                    <span class="mt-2 md:mt-0 inline-block px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-semibold">5.00 GPA</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements & Publications -->
+    <section id="achievements" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">Achievements & Publications</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+                    <h3 class="font-bold text-blue-700 mb-2"><i class="fa-solid fa-file-lines mr-2"></i>Published Research Papers</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        <em>ANN-Based Stock Market Price Prediction Model</em> and <em>Enhancing Data Insights: An Exploration of Data Visualization Techniques with ggplot2 in R</em>.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+                    <h3 class="font-bold text-purple-700 mb-2"><i class="fa-solid fa-award mr-2"></i>NPTEL Elite+Silver (Top Performer, 87%)</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        Introduction to Internet of Things, conducted by IIT Kharagpur (Jul-Oct 2023).
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+                    <h3 class="font-bold text-indigo-700 mb-2"><i class="fa-solid fa-trophy mr-2"></i>CU Projects Expo 2025</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        Selected for Phase 2 Evaluation at Chandigarh University (Jan 2025).
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+                    <h3 class="font-bold text-emerald-700 mb-2"><i class="fa-solid fa-graduation-cap mr-2"></i>AI Summer School</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        Attended Summer School on Artificial Intelligence Technology — UUST, Russia and Chandigarh University, India (May 2024).
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">Contact Details</h2>
+            <p class="text-gray-600 mb-10">Feel free to reach out for data science, machine learning, or research collaborations.</p>
+            <div class="flex flex-wrap justify-center gap-6 text-sm md:text-base font-medium">
+                <a href="mailto:mithiladasesha@gmail.com" class="flex items-center gap-2 px-5 py-3 bg-white rounded-xl border border-gray-200 hover:border-blue-500 hover:text-blue-600 transition">
+                    <i class="fa-solid fa-envelope text-blue-600"></i> mithiladasesha@gmail.com
+                </a>
+                <a href="tel:+8801767696994" class="flex items-center gap-2 px-5 py-3 bg-white rounded-xl border border-gray-200 hover:border-blue-500 hover:text-blue-600 transition">
+                    <i class="fa-solid fa-phone text-blue-600"></i> +8801767696994
+                </a>
+                <!-- Add your actual LinkedIn and GitHub profile URLs below -->
+                <a href="linkedin.com/in/mithila-das-esha" target="_blank" class="flex items-center gap-2 px-5 py-3 bg-white rounded-xl border border-gray-200 hover:border-blue-500 hover:text-blue-600 transition">
+                    <i class="fa-brands fa-linkedin text-blue-600"></i> LinkedIn
+                </a>
+                <a href="github.com/mithiladas" target="_blank" class="flex items-center gap-2 px-5 py-3 bg-white rounded-xl border border-gray-200 hover:border-blue-500 hover:text-blue-600 transition">
+                    <i class="fa-brands fa-github text-gray-800"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 bg-white border-t border-gray-100 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Mithila Das Esha. All rights reserved.</p>
     </footer>
+
 </body>
 </html>
